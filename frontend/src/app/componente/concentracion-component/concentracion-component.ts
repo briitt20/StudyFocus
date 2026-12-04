@@ -54,10 +54,7 @@ export class ConcentracionComponent implements OnInit {
     this.errorMensaje = '';
   }
 
-  /**
-   * Guarda la sesión con el nivel de concentración seleccionado.
-   * Usa el primer método disponible si no se especificó otro.
-   */
+  
   guardarSesion(): void {
     if (!this.idMetodoActivo) {
       this.errorMensaje = 'No hay métodos disponibles.';

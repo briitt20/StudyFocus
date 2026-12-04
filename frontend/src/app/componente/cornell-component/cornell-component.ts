@@ -20,7 +20,6 @@ export class CornellComponent implements OnInit {
   cargando = false;
   errorMensaje = '';
 
-  // Formulario de nueva nota — campos alineados al backend
   apunte: CornellCreate = {
     tema: '',
     clave: '',
@@ -69,7 +68,6 @@ export class CornellComponent implements OnInit {
     this.errorMensaje = '';
 
     if (this.notaActiva) {
-      // Actualizar nota existente
       this.cornellService.updateNota(this.notaActiva.id_nota, this.apunte).subscribe({
         next: (updated) => {
           const idx = this.notas.findIndex(n => n.id_nota === updated.id_nota);
@@ -80,7 +78,6 @@ export class CornellComponent implements OnInit {
         error: () => { this.errorMensaje = 'Error al actualizar la nota.'; }
       });
     } else {
-      // Crear nueva nota
       this.cornellService.createNota(this.apunte).subscribe({
         next: (nueva) => {
           this.notas.push(nueva);
