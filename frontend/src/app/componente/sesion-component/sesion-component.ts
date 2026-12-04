@@ -32,7 +32,6 @@ export class SesionComponent implements OnInit {
 
   ngOnInit(): void {
     this.cargando = true;
-    // Cargar sesiones y métodos en paralelo
     this.sesionService.getSesiones().subscribe({
       next: (data) => { this.sesiones = data; },
       error: () => { this.errorMensaje = 'No se pudieron cargar las sesiones.'; }
@@ -56,7 +55,6 @@ export class SesionComponent implements OnInit {
 
     this.sesionService.createSesion(this.nuevaSesion).subscribe({
       next: (sesion) => {
-        // Intentar enriquecer con el nombre del método para mostrar en la lista
         const metodo = this.metodos.find(m => m.id_metodo === sesion.id_metodo);
         sesion.nombre_metodo = metodo?.nombre ?? sesion.nombre_metodo;
         this.sesiones.unshift(sesion);

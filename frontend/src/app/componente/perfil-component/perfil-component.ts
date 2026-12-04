@@ -26,7 +26,6 @@ export class PerfilComponent implements OnInit {
     ciclo: undefined
   };
 
-  // Copia para restaurar al descartar
   private datosIniciales: UsuarioOut = { ...this.estudiante };
 
   ngOnInit(): void {

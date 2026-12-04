@@ -18,7 +18,6 @@ export class PomodoroComponent implements OnInit, OnDestroy {
   private sesionService = inject(SesionService);
   private metodoService = inject(MetodoService);
 
-  // --- Temporizador ---
   minutosModo = 25;
   segundos = 25 * 60;
   temporizador: any = null;
@@ -31,7 +30,6 @@ export class PomodoroComponent implements OnInit, OnDestroy {
     { titulo: 'Resolver 3 casos clínicos', subtitulo: 'Banco de preguntas', completada: false, prioridad: false }
   ];
 
-  // --- Sesión ---
   metodos: MetodoOut[] = [];
   idMetodoSeleccionado = 0;
   sesionGuardada = false;
@@ -51,7 +49,6 @@ export class PomodoroComponent implements OnInit, OnDestroy {
     this.metodoService.getMetodos().subscribe({
       next: (data) => {
         this.metodos = data;
-        // Pre-seleccionar Pomodoro si existe
         const pomodoro = data.find(m => m.nombre.toLowerCase().includes('pomodoro'));
         this.idMetodoSeleccionado = pomodoro?.id_metodo ?? data[0]?.id_metodo ?? 0;
       }
@@ -102,10 +99,7 @@ export class PomodoroComponent implements OnInit, OnDestroy {
     }
   }
 
-  /**
-   * Registra una sesión de estudio usando el método Pomodoro y el nivel de concentración
-   * determinado por las tareas completadas (escala 1-4).
-   */
+
   guardarSesion(): void {
     if (!this.idMetodoSeleccionado) return;
     this.errorSesion = '';
